@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ONLINE VOTING - CivicPulse</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <a onclick="showSection('HOME')" class="active">HOME</a>
+        <a onclick="showSection('ABOUT')">ABOUT</a>
+        <a onclick="showSection('CONTACTS')">CONTACTS</a>
+        <a onclick="showSection('LOGIN')">LOGIN</a>
+        <a onclick="showSection('ADMIN_LOGIN')">ADMIN</a>
+        <a onclick="showSection('RESULTS')">RESULTS</a>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="HOME" class="section-container active">
+        <h1>WELCOME TO CIVICPULSE</h1>
+        <p>CivicPulse is a secure and user-friendly online voting platform designed to empower communities...</p>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="ABOUT" class="section-container">
+        <h2>ABOUT CIVICPULSE</h2>
+        <h3>VISION</h3>
+        <p>To create a place where every individual can participate in transparent, secure decision-making.</p>
+        <h3>MISSION</h3>
+        <p>Empowering JKUAT institutions with a trusted digital platform for voting and collective decision-making.</p>
+    </section>
+
+    <!-- CONTACTS SECTION -->
+    <section id="CONTACTS" class="section-container">
+        <h2>CONTACT US</h2>
+        <p>📧 Email: support@civicpulse.org</p>
+        <p>📞 Phone: +254 758062347</p>
+        <p>📍 Address: CivicPulse HQ, Nairobi, Kenya</p>
+    </section>
+
+    <!-- LOGIN SECTION -->
+    <section id="LOGIN" class="section-container">
+        <h2>User Login</h2>
+        <form id="loginForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+            <input type="submit" value="Login" class="vote">
+        </form>
+        <div class="divider">
+            Don't have an account? <a href="#" onclick="showRegister()">Register here</a>
+        </div>
+
+        <!-- USER REGISTRATION FORM -->
+        <form id="registrationForm" style="display:none;">
+            <h2>Register</h2>
+            <label for="newUsername">Username:</label>
+            <input type="text" id="newUsername" required>
+            <label for="newPassword">Password:</label>
+            <input type="password" id="newPassword" required>
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="submit" value="Register" class="addCandidate">
+            <div class="divider">
+                Already have an account? <a href="#" onclick="showLogin()">Login here</a>
+            </div>
+        </form>
+    </section>
+
+    <!-- ADMIN LOGIN SECTION -->
+    <section id="ADMIN_LOGIN" class="section-container">
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm">
+            <label for="adminId">Admin ID or Name:</label>
+            <input type="text" id="adminId" required>
+            <label for="adminPassword">Admin Password:</label>
+            <input type="password" id="adminPassword" required>
+            <input type="submit" value="Login as Admin" class="logoutAdmin">
+        </form>
+        <div class="divider">
+            Don't have an account? <a href="#" onclick="showAdminRegister()">Register here</a>
+        </div>
+
+        <!-- ADMIN REGISTRATION FORM -->
+        <form id="adminRegisterForm" style="display:none;">
+            <h2>Register Admin</h2>
+            <label for="newAdminId">Admin ID (unique):</label>
+            <input type="text" id="newAdminId" required>
+            <label for="newAdminUsername">Full Name:</label>
+            <input type="text" id="newAdminUsername" required>
+            <label for="newAdminPassword">Password:</label>
+            <input type="password" id="newAdminPassword" required>
+            <label for="newAdminPhoto">Profile Picture:</label>
+            <input type="file" id="newAdminPhoto" accept="image/*" required>
+            <input type="submit" value="Register" class="addCandidate">
+            <div class="divider">
+                Already have an account? <a href="#" onclick="showAdminLogin()">Login here</a>
+            </div>
+        </form>
+    </section>
+
+    <!-- VOTING SECTION -->
+    <section id="VOTING" class="section-container">
+        <h2>Vote for Your Leaders</h2>
+
+        <!-- Position Buttons -->
+        <div id="positionsButtonsContainer">
+            <button onclick="showCandidates('Chairperson')" class="vote">Chairperson</button>
+            <button onclick="showCandidates('Vice Chairperson')" class="vote">Vice Chairperson</button>
+            <button onclick="showCandidates('Secretary General')" class="vote">Secretary General</button>
+            <button onclick="showCandidates('Treasurer')" class="vote">Treasurer</button>
+            <button onclick="showCandidates('Organizing Secretary')" class="vote">Organizing Secretary</button>
+        </div>
+
+        <!-- Candidates List for Selected Position -->
+        <div id="candidatesContainer" style="display:none;">
+            <h3 id="selectedPosition"></h3>
+            <form id="candidateVoteForm">
+                <div id="candidateOptions"></div>
+                <button type="submit" class="vote">Submit Vote for this Position</button>
+                <button type="button" onclick="backToPositions()" class="logoutUser">Back</button>
+            </form>
+        </div>
+
+        <button onclick="submitAllVotes()" class="submitAll">Submit All Votes</button>
+        <button onclick="logoutUser()" class="logoutUser">Logout</button>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="ADMIN_DASHBOARD" class="section-container">
+        <div id="adminProfile">
+            <img id="adminPhotoDisplay" src="" alt="Profile">
+            <span id="adminNameDisplay"></span>
+        </div>
+
+        <h2>Admin Panel – Manage Candidates</h2>
+
+        <form id="addCandidateForm">
+            <h3>Add Candidate</h3>
+            <label>Position:</label>
+            <select name="position" required>
+                <option value="">--Select Position--</option>
+                <option value="Chairperson">Chairperson</option>
+                <option value="Vice Chairperson">Vice Chairperson</option>
+                <option value="Secretary General">Secretary General</option>
+                <option value="Treasurer">Treasurer</option>
+                <option value="Organizing Secretary">Organizing Secretary</option>
+            </select>
+            <label>Name:</label>
+            <input type="text" name="name" required>
+            <label>Passport Photo:</label>
+            <input type="file" name="photo" accept="image/*" required>
+            <button type="submit" class="addCandidate">Add Candidate</button>
+        </form>
+
+        <form id="deleteCandidateForm">
+            <h3>Delete Candidate</h3>
+            <label>Position:</label>
+            <input type="text" name="position" required>
+            <label>Name:</label>
+            <input type="text" name="name" required>
+            <button type="submit" class="deleteCandidate">Delete Candidate</button>
+        </form>
+
+        <form id="updateCandidateForm">
+            <h3>Update Candidate</h3>
+            <label>Position:</label>
+            <input type="text" name="position" required>
+            <label>Old Name:</label>
+            <input type="text" name="oldName" required>
+            <label>New Name:</label>
+            <input type="text" name="newName" required>
+            <button type="submit" class="updateCandidate">Update Candidate</button>
+        </form>
+
+        <button onclick="logoutAdmin()" class="logoutAdmin">Logout</button>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section id="RESULTS" class="section-container">
+        <h2>Real-Time Election Results</h2>
+        <div id="resultsContainer"></div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
